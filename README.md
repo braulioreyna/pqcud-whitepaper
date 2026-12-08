@@ -1,4 +1,5 @@
 # Post-Quantum Consensus Under Disagreement (PQCUD)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24965427.svg)](https://doi.org/10.5281/zenodo.24965427)
 
 **A Contingency Framework for Bitcoin**
 
@@ -52,6 +53,7 @@ This is independent research, not an official Bitcoin roadmap or a BIP. Discussi
 ## Citation
 
 Reyna, B. (2026). *Post-Quantum Consensus Under Disagreement: A Contingency Framework for Bitcoin*. Version 1.0.
+https://doi.org/10.5281/zenodo.24965427
 
 Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff).
 
