@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you reference this work, please cite it as follows."
+title: "Post-Quantum Consensus Under Disagreement: A Contingency Framework for Bitcoin"
+authors:
+  - family-names: Reyna
+    given-names: Braulio
+    email: braulio.reyna.ai@gmail.com
+version: "1.0"
+date-released: 2026-12-08
+license: CC-BY-4.0
+type: other
+keywords:
+  - Bitcoin
+  - Post-quantum transition
+  - Blockchain
+  - Consensus
+  - Ownership
+  - Co-existence
+  - Contingency planning
+repository-code: "https://github.com/braulioreyna/pqcud-whitepaper"
+doi: ""

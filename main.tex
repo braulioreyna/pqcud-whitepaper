@@ -1,0 +1,742 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,enumitem}
+\usepackage[margin=20mm]{geometry}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=99]{biblatex}
+\addbibresource{references.bib}
+\DeclareFieldFormat[online]{title}{%
+  \iffieldundef{url}{\mkbibemph{#1}}{\href{\thefield{url}}{\mkbibemph{#1}}}}
+\renewbibmacro*{url+urldate}{%
+  \iffieldundef{urlyear}{}{\usebibmacro{urldate}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\setlength{\bibitemsep}{2pt}
+\setlist[itemize]{nosep,leftmargin=1.5em}
+\title{%
+  \textbf{Post-Quantum Consensus Under Disagreement}\\[4pt]
+  \large A Contingency Framework for Bitcoin
+}
+\author{Braulio Reyna\\\small\href{mailto:braulio.reyna.ai@gmail.com}{braulio.reyna.ai@gmail.com}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bitcoin's post-quantum transition may achieve broad consensus on cryptographic migration while
+leaving fundamental disagreement over the treatment of residual quantum-vulnerable coins
+unresolved. Although consensus on ownership remains preferable, its absence need not preclude
+agreement on other aspects of Bitcoin. This paper introduces Post-Quantum Consensus Under
+Disagreement (PQCUD), a contingency framework defining five levels of consensus according to
+the extent of achievable coexistence: a single ownership vision, multiple monetary assets,
+multiple monetary visions, shared mining, and coordinated blockchain separation. PQCUD serves
+as a form of architectural insurance against persistent ownership disagreement, neither
+prescribing an ownership policy nor mandating specific technical implementations. It encourages
+the parallel investigation and public documentation of contingency alternatives alongside
+cryptographic migration. Such preparation could demonstrate collective readiness to accommodate
+fundamental disagreement and reduce uncertainty surrounding Bitcoin's post-quantum transition
+without predetermining its outcome. Illustrative technical architectures are presented to
+explore how each level might be realized, while their feasibility, security, and implementation
+remain subject to further engineering and evaluation.
+\end{abstract}
+
+{\small\textbf{Keywords:} Bitcoin, post-quantum transition, consensus, ownership, coexistence,
+contingency planning.}
+
+\section*{Part I --- The Contingency Framework}
+
+\section{Introduction}
+
+\subsection{The Residual Ownership Dilemma}
+
+Bitcoin's post-quantum transition presents two distinct challenges: securing its cryptographic
+foundations and determining the treatment of residual quantum-vulnerable coins. Draft BIPs 360 and
+361 illustrate ongoing work on exposure mitigation and legacy signature migration.~\cite{bip360,bip361}
+
+Even after substantial migration and legitimate ownership recovery, some vulnerable coins may
+remain for which legitimate owners cannot be reliably distinguished from quantum attackers using
+the same compromised credentials.~\cite{bip361} For the purposes of this paper, ownership policies
+are classified into two broad visions:
+
+\begin{itemize}
+\item \textbf{Restrictive Vision (RV):} Introduces additional spending restrictions on residual
+vulnerable coins to prevent or mitigate the consequences of quantum-enabled appropriation.
+\item \textbf{Permissive Vision (PV):} Preserves their existing spending conditions despite the
+risk of quantum-enabled appropriation.
+\end{itemize}
+
+Intermediate proposals, such as Hourglass, which limits the spending rate of vulnerable
+pay-to-public-key (P2PK) outputs, fall within RV under this classification.~\cite{hourglass}
+Although restrictive policies may differ substantially in their mechanisms and severity, the
+distinction between introducing additional spending restrictions and preserving existing spending
+conditions is sufficient for the scope of PQCUD.
+
+The economic significance of the affected coins and the precedent established by their treatment
+make the ownership dilemma a potentially fundamental source of disagreement. Consensus on
+cryptographic migration should therefore not be interpreted as an assurance of eventual consensus
+on ownership.
+
+\subsection{The Rationale for Contingency Preparation}
+
+Bitcoin operates without a central governing authority.~\cite{nakamoto} Here, consensus refers to
+agreement among participants on policies and shared properties, distinct from the protocol rules
+used to validate blocks. However, decentralized consensus formation provides no guarantee that
+every fundamental disagreement will be resolved within a technologically constrained timeframe.
+
+As quantum computing advances, persistent ownership disagreement could lead to prolonged
+uncertainty, reactive decision-making, or contentious blockchain separation.
+
+Preparing contingency alternatives does not require assuming that ownership consensus will fail.
+Rather, it recognizes that the consequences of unresolved disagreement warrant investigation
+before such alternatives become necessary.
+
+The central question of PQCUD is therefore not how to resolve the ownership dilemma, but how much
+of Bitcoin can remain shared if that dilemma cannot be resolved.
+
+PQCUD distinguishes levels of achievable consensus according to the properties that participants
+remain willing to preserve collectively. It further encourages transparent contingency
+preparation alongside cryptographic development, enabling the community to demonstrate
+preparedness without prematurely committing to a particular outcome.
+
+\subsection{Common Transition Premise}
+
+PQCUD assumes that participants preserve a common blockchain and monetary system throughout an
+agreed post-quantum migration period.
+
+For the purposes of this paper, the predetermined block height at which the RV ownership policy
+introduces additional spending restrictions (where applicable) is termed the Restriction
+Activation Height (RAH). RAH is a protocol-defined milestone, independent of the actual emergence
+of cryptographically relevant quantum computing.
+
+Under C2 and C3, participants agree to maintain a shared blockchain beyond RAH, accommodating
+ownership disagreement through monetary differentiation. Under C3.5 and C4, participants agree
+to maintain a shared blockchain until a predetermined separation milestone. In the shared-chain
+architectures, RV restrictions govern RV-recognized spending rather than excluding all
+PV-permitted transactions from the shared chain.
+
+The activation of a contingency architecture does not necessarily entail immediate monetary
+divergence. Where applicable, differentiation emerges through subsequent transactions rather
+than the automatic division or duplication of existing balances.
+
+\section{Levels of Consensus}
+
+PQCUD defines five levels of consensus according to the extent of coexistence achievable between
+participants holding different ownership visions. Each level preserves a progressively narrower
+set of shared properties, ranging from a unified ownership policy to coordinated blockchain
+separation.
+
+The hierarchy expresses a preference for preserving existing agreements rather than a mandatory
+sequence of consensus attempts. All levels may be investigated in parallel, without requiring a
+formal determination that a preceding level has failed.
+
+Each level is defined by its object of consensus, independently of its technical realization.
+Illustrative architectures are presented in Part II.
+
+\subsection{C1 --- Consensus on a Single Vision}
+
+C1 represents agreement on a common ownership policy, whether RV, PV, or a compromise acceptable
+to both.
+
+Bitcoin retains a unified monetary system, blockchain, consensus rules, and mining infrastructure
+without requiring architectural accommodations for competing ownership visions.
+
+C1 is the preferred outcome in terms of structural unity. If sufficient consensus on a common
+ownership policy is achieved, the remaining contingency alternatives become unnecessary.
+
+\textbf{Strength:} Preserves maximum structural unity without introducing architectural complexity
+to accommodate competing ownership visions.
+
+\textbf{Weakness:} Requires sufficient consensus on a fundamentally disputed ownership policy,
+potentially within a technologically constrained timeframe.
+
+\textbf{Object of consensus:} Ownership.
+
+\subsection{C2 --- Consensus on Multiple Monetary Assets}
+
+When consensus on ownership cannot be achieved, participants may still agree to isolate disputed
+coins from those recognized by both visions while maintaining a unified Bitcoin infrastructure.
+
+C2 preserves a common monetary asset throughout the migration period and beyond RAH. Monetary
+differentiation occurs only when a spend permitted by PV but prohibited by RV takes place. The
+resulting disputed monetary value is isolated as a distinct asset, leaving the common asset
+unaffected in its protocol classification.
+
+Participants retain the freedom to recognize or reject the disputed asset without requiring
+separate blockchains.
+
+\textbf{Strength:} Preserves a common circulating asset, aggregate monetary conservation, and
+shared blockchain infrastructure while isolating disputed monetary value.
+
+\textbf{Weakness:} Requires acceptance of multiple monetary assets and additional protocol
+complexity. PV supporters may oppose the explicit classification of disputed coins, as such
+differentiation could expose them to monetary stigmatization, discriminatory treatment, and
+reduced market acceptance.
+
+\textbf{Object of consensus:} Monetary coexistence.
+
+\subsection{C3 --- Consensus on Multiple Monetary Visions}
+
+When consensus on the isolation of disputed coins cannot be achieved, participants may still
+agree on monetary conservation and the preservation of shared blockchain infrastructure.
+
+C3 preserves a common monetary system throughout the migration period. Beginning at RAH, monetary
+divergence may emerge through voluntary commitment to either RV or PV, rather than through the
+automatic division or duplication of existing balances.
+
+Unlike C2, which isolates disputed coins as a distinct monetary asset, C3 accommodates distinct
+monetary visions, each maintaining its own monetary accounting within a unified blockchain.
+Uncommitted coins remain recognized by both visions, while committed coins circulate exclusively
+within their respective visions.
+
+\textbf{Strength:} Preserves aggregate monetary conservation and shared blockchain infrastructure
+without requiring the isolation of disputed coins as a distinct asset.
+
+\textbf{Weakness:} Sacrifices a common circulating monetary asset and introduces vision-specific
+accounting, potentially fragmenting liquidity and increasing protocol complexity.
+
+\textbf{Object of consensus:} Monetary conservation and infrastructural coexistence.
+
+\subsection{C3.5 --- Consensus on Shared Mining}
+
+When consensus on shared blockchain infrastructure cannot be achieved, participants may still
+agree on the coexistence of independent blockchains supported by shared computational resources.
+
+C3.5 preserves a common blockchain and monetary system throughout the migration period. At a
+predetermined separation milestone, RV and PV establish independent blockchains, consensus rules,
+and monetary systems while retaining the possibility of shared mining.
+
+Unlike C3, aggregate monetary conservation across both visions is no longer an inherent property.
+However, computational coexistence allows miners to contribute to the security of both blockchains
+without necessarily dividing their physical mining resources.
+
+\textbf{Strength:} Preserves the possibility of shared computational security while allowing each
+vision to maintain independent monetary and consensus policies.
+
+\textbf{Weakness:} Relinquishes shared blockchain infrastructure and does not require aggregate
+monetary conservation. The effectiveness of computational coexistence depends on miner
+participation and economic incentives.
+
+\textbf{Object of consensus:} Computational coexistence.
+
+\subsection{C4 --- Consensus on Coordinated Separation}
+
+When consensus on monetary, infrastructural, or computational coexistence cannot be achieved,
+participants may still agree on the conditions under which blockchain separation takes place.
+
+C4 preserves a common blockchain and monetary system throughout the migration period. At a
+predetermined separation milestone, RV and PV establish independent blockchains, consensus rules,
+monetary systems, and mining operations.
+
+Unlike a contentious blockchain separation arising from unresolved disagreement, C4 seeks to
+establish mutually understood separation conditions in advance, allowing participants and
+stakeholders to prepare for the transition.
+
+\textbf{Strength:} Reduces uncertainty and potential disruption associated with blockchain
+separation while preserving the autonomy of each ownership vision.
+
+\textbf{Weakness:} Relinquishes shared blockchain infrastructure and does not require aggregate
+monetary conservation or shared mining, potentially fragmenting liquidity, computational security,
+and the Bitcoin ecosystem.
+
+\textbf{Object of consensus:} Conditions of separation.
+
+\subsection{Comparative Analysis}
+
+The five levels represent a progressive reduction in shared properties after activation or
+separation, as applicable. The table describes properties required by each level, not all
+properties that might remain possible.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xccccc@{}}\toprule
+Shared property & C1 & C2 & C3 & C3.5 & C4 \\ \midrule
+Common ownership policy & \checkmark & -- & -- & -- & -- \\
+Common circulating asset & \checkmark & \checkmark & -- & -- & -- \\
+Aggregate monetary conservation & \checkmark & \checkmark & \checkmark & -- & -- \\
+Unified consensus rules & \checkmark & \checkmark & \checkmark & -- & -- \\
+Shared blockchain & \checkmark & \checkmark & \checkmark & -- & -- \\
+Shared mining & \checkmark & \checkmark & \checkmark & $*$ & -- \\
+Coordinated transition & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\ \bottomrule
+\end{tabularx}\end{center}
+
+{\small $\checkmark$ Required; -- not required; $*$ shared mining enabled, conditional on
+participation.}
+
+The hierarchy reflects the extent of structural coexistence rather than an absolute ranking of
+technical feasibility, security, or economic desirability. Preserving more shared properties may
+require greater architectural complexity, while accepting greater structural separation may
+simplify implementation at the expense of ecosystem fragmentation.
+
+PQCUD therefore favors preserving the greatest extent of coexistence for which sufficient
+consensus remains achievable, without imposing a particular outcome or requiring sequential
+exhaustion of the alternatives.
+
+The underlying principle is that disagreement over one property of Bitcoin need not invalidate
+agreement on all others.
+
+\section{Transparent Contingency Preparation}
+
+\subsection{Parallel Investigation}
+
+Contingency alternatives should be investigated alongside cryptographic migration rather than
+only after ownership consensus becomes unattainable. Waiting until blockchain separation becomes
+imminent may leave insufficient time to evaluate architectures, establish transition conditions,
+and coordinate their adoption.
+
+Advance preparation provides time not only for technical development and community coordination,
+but also for market participants to evaluate potential outcomes, assess their economic
+implications, and adapt accordingly. Prolonged uncertainty surrounding unresolved ownership
+disagreement may otherwise undermine market confidence in Bitcoin and the credibility of its
+community's ability to manage the transition.
+
+Preparing for separation does not imply advocating it. On the contrary, investigating intermediate
+levels of consensus in advance may reveal opportunities for coexistence that would otherwise remain
+unexplored under time pressure.
+
+Even if blockchain separation ultimately becomes unavoidable, prior investigation may allow
+participants to agree on its conditions while they still share a common blockchain and retain
+opportunities for coordination.
+
+PQCUD therefore encourages the parallel investigation of all consensus levels without requiring
+premature commitment to any of them. The value of contingency preparation lies not in the eventual
+deployment of an alternative, but in its availability when needed.
+
+\subsection{Public Contingency Roadmaps}
+
+Technical preparedness alone cannot fully inform market expectations unless it is communicated
+publicly. PQCUD encourages the development and publication of contingency roadmaps outlining the
+consensus alternatives under investigation, their preserved properties, transition conditions,
+and outstanding engineering challenges.
+
+Such roadmaps need not establish which alternative will ultimately be adopted. Their purpose is
+to demonstrate the community's willingness and capacity to accommodate fundamental disagreement
+while providing market participants with sufficient information and time to evaluate potential
+outcomes.
+
+Given Bitcoin's decentralized nature, these roadmaps should emerge through open collaboration
+rather than authoritative declaration. They represent transparent expressions of preparedness,
+not binding commitments or predetermined consensus outcomes.
+
+Public contingency roadmaps could strengthen confidence in Bitcoin's capacity to manage its
+post-quantum transition, even while ownership disagreement remains unresolved.
+
+\subsection{Architectural Non-Prescription}
+
+PQCUD defines levels of consensus by the properties participants agree to preserve, rather than
+by the technical mechanisms through which those properties are realized.
+
+The architectures presented in Part II are illustrative options intended to illustrate possible
+realizations of each level. They are neither exclusive nor necessarily optimal. Alternative
+architectures that preserve the corresponding properties remain consistent with the framework.
+
+Agreement on a level of consensus does not imply agreement on its implementation. Technical
+feasibility, security, economic implications, and deployment requirements must be independently
+evaluated through open research and decentralized consensus formation.
+
+This distinction allows PQCUD to remain relevant as technical proposals evolve, without
+constraining the community to any particular implementation.
+
+\section{Conclusion}
+
+Bitcoin's post-quantum transition may require the community to confront fundamental disagreement
+over ownership while simultaneously preserving the security and continuity of its monetary system.
+Consensus on cryptographic migration does not necessarily ensure consensus on the treatment of
+residual quantum-vulnerable coins.
+
+PQCUD provides a contingency framework for preserving the greatest achievable extent of
+coexistence under such disagreement. Rather than treating consensus as a binary outcome between
+unity and separation, it identifies intermediate levels of agreement through which participants
+may continue to share fundamental properties of Bitcoin.
+
+The framework neither advocates blockchain separation nor prescribes a particular ownership policy
+or technical architecture. Its purpose is to reduce the risk that persistent disagreement results
+in unprepared separation.
+
+Parallel investigation and public documentation of contingency alternatives could provide both
+the community and the market with sufficient time to evaluate, prepare for, and adapt to potential
+outcomes. Such preparation could help maintain confidence in Bitcoin and the credibility of its
+community's capacity to manage fundamental disagreement.
+
+Ultimately, the success of PQCUD need not be measured by the deployment of any contingency
+architecture. Its value may equally lie in reducing uncertainty, preserving opportunities for
+coexistence, and enabling informed coordination before separation becomes necessary.
+
+Bitcoin does not need to assume that consensus will fail. Neither should it assume that consensus
+will always succeed.
+
+\section*{Part II --- Illustrative Technical Architectures}
+
+\setcounter{section}{0}\renewcommand{\thesection}{\Alph{section}}
+
+This part presents possible technical realizations of the consensus levels defined in Part I.
+The architectures are intentionally simplified to illustrate their fundamental mechanisms rather
+than provide complete protocol specifications. Their feasibility, security, and deployment
+requirements remain subject to further engineering and evaluation.
+
+\section{C1 --- Unified Bitcoin}
+
+Under C1, participants reach sufficient consensus on a common ownership policy, whether
+restrictive, permissive, or an intermediate compromise.
+
+Bitcoin completes its post-quantum transition while retaining its existing unified monetary and
+blockchain architecture:
+
+\begin{itemize}
+\item A single monetary asset.
+\item A unified unspent transaction output (UTXO) set.
+\item Common consensus rules.
+\item A shared blockchain and mining infrastructure.
+\item The existing monetary issuance schedule.
+\end{itemize}
+
+The agreed ownership policy is incorporated into the consensus rules where necessary, alongside
+post-quantum cryptographic and migration mechanisms.
+
+No additional architecture is required to accommodate competing ownership visions. The technical
+challenges remain those of cryptographic migration, legitimate ownership recovery, and
+implementation of the agreed ownership policy.
+
+C1 therefore serves as the architectural baseline against which the remaining contingency
+alternatives are evaluated.
+
+\section{C2 --- Multi-Asset Architecture}
+
+One possible realization of C2 is a consensus-level multi-asset architecture, previously
+introduced in Bitcoin.xp~\cite{reyna}. This architecture preserves a unified blockchain,
+UTXO set, consensus rules, and mining infrastructure while distinguishing between two monetary
+assets:
+
+\begin{itemize}
+\item \textbf{BTC:} The common monetary asset recognized by both RV and PV.
+\item \textbf{BTCQ:} A distinct monetary asset representing value derived from spends permitted
+by PV but prohibited by RV.
+\end{itemize}
+
+\subsection*{Monetary Differentiation}
+
+Throughout the migration period, all existing coins retain their BTC classification. No automatic
+monetary differentiation occurs at RAH.
+
+Beginning at RAH, a qualifying spend of residual quantum-vulnerable BTC that is permitted by PV
+but prohibited by RV consumes the original BTC inputs and produces BTCQ outputs. This process
+constitutes monetary reclassification rather than additional issuance. For simplicity, the
+illustrative implementation assumes RV suspends spending of a deterministically defined set of
+residual vulnerable outputs; transactions do not mix asset classes or eligible and ineligible
+inputs in a reclassification spend. Reclassified outputs must use the agreed post-quantum
+spending conditions.
+
+Subsequent BTCQ transactions preserve their asset classification. Ordinary BTC cannot be
+converted into BTCQ, and BTCQ cannot be converted back into BTC.
+
+\subsection*{Monetary Conservation}
+
+Both assets coexist within a unified UTXO set under common consensus rules. Aggregate monetary
+supply remains constrained by Bitcoin's existing issuance schedule:
+
+\[ S_{\mathrm{BTC}}(h)+S_{\mathrm{BTCQ}}(h)\leq I(h). \]
+
+Here $S_X(h)$ denotes the nominal unspent balance of class $X$ at height $h$, and $I(h)$ is the
+cumulative maximum subsidy through that height under the existing issuance schedule.
+
+Monetary differentiation therefore neither duplicates existing balances nor introduces an
+additional issuance schedule.
+
+\subsection*{Mining and Transaction Fees}
+
+Miners continue to secure a single blockchain. Block subsidies remain denominated in BTC, while
+fees are denominated in the output asset of each transaction, including BTCQ for reclassification
+transactions. Coinbase outputs are bounded separately by the subsidy and fees attributable to
+each asset.
+
+For example, a block containing a subsidy of 3.125 BTC and transaction fees of 0.05 BTC and 0.03
+BTCQ permits a coinbase reward of up to 3.175 BTC and 0.03 BTCQ.
+
+\subsection*{Validation and Monetary Recognition}
+
+All participating consensus nodes validate both asset classes under common consensus rules.
+However, wallets, exchanges, and other economic participants retain the freedom to recognize or
+reject BTCQ.
+
+RV participants may therefore continue to recognize BTC exclusively, while PV participants may
+recognize both assets.
+
+The architecture accommodates ownership disagreement through monetary differentiation rather
+than blockchain separation. Its principal limitation is that the explicit classification of
+disputed monetary value may remain unacceptable to PV supporters, irrespective of its technical
+feasibility.
+
+\section{C3 --- Vision-Specific UTXO Architecture}
+
+One possible realization of C3 is a vision-specific UTXO architecture that preserves a unified
+blockchain, UTXO set, consensus rules, and mining infrastructure while accommodating independent
+monetary accounting for RV and PV.
+
+The architecture introduces three UTXO classifications:
+
+\begin{itemize}
+\item \textbf{Neutral (N):} Coins not yet committed to either vision and recognized by both.
+\item \textbf{Restrictive (RV):} Coins committed to and circulating within RV.
+\item \textbf{Permissive (PV):} Coins committed to and circulating within PV.
+\end{itemize}
+
+\subsection*{Monetary Commitment}
+
+At RAH, all existing UTXOs are classified as neutral without dividing or duplicating their
+monetary value. Holders may retain neutral coins indefinitely or commit them to either vision
+through a commitment transaction, subject to the corresponding ownership policy.
+
+Commitment consumes the original neutral UTXOs and produces vision-specific UTXOs. Newly
+committed outputs are subject to a predetermined maturity period, illustratively 100 blocks,
+before they become spendable.
+
+Once committed, coins cannot return to the neutral classification or transfer to the other vision.
+
+\subsection*{Transaction Rules}
+
+The permitted monetary transitions are:
+
+\begin{center}\begin{tabular}{ll}\toprule
+Input classification & Permitted output classification \\ \midrule
+Neutral & RV or PV \\
+RV & RV \\
+PV & PV \\ \bottomrule\end{tabular}\end{center}
+
+For simplicity, transactions do not combine different input classifications, and all outputs of
+a non-coinbase transaction share one classification. The maturity rule applies only to commitment
+outputs and does not establish the identity of the recipient.
+
+Spending residual quantum-vulnerable neutral coins in a manner prohibited by RV remains
+permissible exclusively through commitment to PV.
+
+Unlike C2, PV does not maintain a separate asset classification for disputed monetary value.
+All PV-committed coins share the same protocol-level monetary classification, irrespective of
+their origin.
+
+\subsection*{Monetary Conservation}
+
+All three UTXO classifications coexist within a unified monetary accounting system constrained
+by Bitcoin's existing issuance schedule:
+
+\[ S_{\mathrm{N}}(h)+S_{\mathrm{RV}}(h)+S_{\mathrm{PV}}(h)\leq I(h). \]
+
+The nominal monetary balance recognized by each vision (not necessarily spendable under its
+ownership policy) is:
+
+\begin{itemize}
+\item \textbf{RV:} $S_{\mathrm{N}}(h)+S_{\mathrm{RV}}(h)$.
+\item \textbf{PV:} $S_{\mathrm{N}}(h)+S_{\mathrm{PV}}(h)$.
+\end{itemize}
+
+Neutral coins are recognized by both visions but exist only once within the unified UTXO set.
+Commitment therefore redistributes existing monetary value between classifications without
+introducing additional issuance.
+
+\subsection*{Mining and Transaction Fees}
+
+Miners continue to secure a single blockchain. Newly issued block subsidies are classified as
+neutral, allowing miners to determine their subsequent monetary commitment.
+
+Transaction fees retain the classification of the corresponding transaction outputs and are
+collected through vision-specific coinbase outputs. Coinbase outputs are bounded separately by
+neutral subsidy and fees in each vision.
+
+Miners may include transactions from either vision according to their economic incentives, without
+requiring a protocol-defined exchange rate between RV and PV coins.
+
+\subsection*{Validation and Monetary Recognition}
+
+All participating consensus nodes validate the three UTXO classifications under common consensus
+rules, while economic participants independently determine which vision-specific coins they
+recognize.
+
+The architecture accommodates competing ownership visions without explicitly isolating disputed
+monetary value as a distinct asset. However, protocol-level uniformity within PV does not
+guarantee economic fungibility or prevent market participants from independently evaluating
+transaction ancestry.
+
+C3 therefore preserves aggregate monetary conservation and shared blockchain infrastructure
+while allowing distinct monetary systems to emerge through voluntary commitment.
+
+\section{C3.5 --- Merged Mining Architecture}
+
+One possible realization of C3.5 is a merged mining architecture that accommodates independent
+blockchains while preserving the ability to share computational resources through Auxiliary
+Proof-of-Work (AuxPoW).~\cite{auxpow}
+
+\subsection*{Blockchain Separation}
+
+RV and PV maintain a common blockchain throughout the post-quantum migration period. At a
+predetermined separation height, the two visions establish independent blockchains, inheriting
+the common blockchain history and UTXO state. Mutually exclusive block validity rules and
+two-way replay protection, as illustrated in Section E, are also required.
+
+Each blockchain subsequently maintains its own:
+
+\begin{itemize}
+\item UTXO set and monetary accounting.
+\item Consensus rules and ownership policy.
+\item Block subsidies and transaction fees.
+\item Difficulty adjustment mechanism.
+\item Network identity and transaction replay protection.
+\end{itemize}
+
+Unlike C2 and C3, aggregate monetary conservation across both visions is no longer maintained
+by this architecture.
+
+\subsection*{Shared Computational Resources}
+
+For illustrative purposes, RV operates as the parent blockchain using conventional Bitcoin
+Proof-of-Work, while PV operates as an auxiliary blockchain using AuxPoW.
+
+Participating miners incorporate a cryptographic commitment to a PV candidate block into their
+RV mining work. The resulting Proof-of-Work may satisfy the difficulty requirements of either
+or both blockchains.
+
+Each blockchain independently validates its blocks according to its own consensus rules. The
+auxiliary chain verifies the commitment and parent-header work against its own target;
+acceptance does not require the parent block to be accepted into the parent blockchain.
+
+The parent and auxiliary roles may be reversed without altering the philosophical objectives
+of C3.5.
+
+\subsection*{Mining Incentives and Security}
+
+Miners may receive block subsidies and transaction fees from both blockchains through shared
+computational work. Each blockchain maintains independent monetary rewards and difficulty
+adjustment.
+
+Merged mining therefore allows computational resources to contribute to both blockchains
+without requiring their exclusive allocation to either vision.
+
+However, shared mining does not guarantee equivalent security across both blockchains.
+Effective computational security depends on miner participation, economic incentives, and the
+security properties of the AuxPoW implementation.
+
+C3.5 therefore accommodates independent monetary and consensus systems while preserving
+computational coexistence. It represents an intermediate alternative between shared blockchain
+infrastructure and fully independent blockchain operations.
+
+\section{C4 --- Deterministic Blockchain Separation}
+
+One possible realization of C4 is a deterministic blockchain separation architecture in which
+RV and PV agree in advance on the conditions under which their common blockchain separates
+into two independent blockchains. A related pre-announced split has been discussed
+independently.~\cite{split}
+
+\subsection*{Predetermined Separation}
+
+RV and PV maintain a common blockchain and monetary system throughout the post-quantum
+migration period.
+
+For this illustrative architecture, the separation height coincides with RAH. Both visions
+recognize the same blockchain history through block RAH - 1. Beginning at RAH, each vision
+applies its respective ownership policy and independent consensus rules.
+
+Separation occurs at the predetermined height, irrespective of whether a disputed spend has
+taken place.
+
+This eliminates the need to coordinate separation in response to a particular transaction or
+the actual emergence of cryptographically relevant quantum computing.
+
+\subsection*{Blockchain Identification and Replay Protection}
+
+To establish deterministic blockchain separation, PV introduces an explicit blockchain-specific
+marker in its blocks (for example, a reserved coinbase commitment), while RV retains the
+conventional block format but enforces the absence of that marker.
+
+Beginning at RAH, PV nodes reject blocks without the required marker, while RV nodes reject
+blocks containing it. Each vision independently applies its chain-selection rules among blocks
+satisfying its respective consensus requirements.
+
+Two-way replay protection requires additional chain-specific transaction validation, such as
+distinct signature domains with no shared legacy spending path after separation. The block
+marker alone does not prevent transaction replay; compatibility with existing scripts
+requires further investigation.
+
+\subsection*{Independent Monetary and Mining Systems}
+
+Both blockchains inherit the common blockchain history and UTXO state preceding separation.
+Each subsequently maintains its own:
+
+\begin{itemize}
+\item UTXO set and monetary accounting.
+\item Consensus rules and ownership policy.
+\item Block subsidies and transaction fees.
+\item Mining operations and difficulty adjustment.
+\item Network identity and transaction validation rules.
+\end{itemize}
+
+Unlike C3.5, this architecture does not incorporate a mechanism for shared computational work.
+Mining resources are allocated independently according to miner preferences and economic
+incentives.
+
+\subsection*{Coordinated Transition}
+
+The predetermined separation height and mutually understood consensus rules provide developers,
+miners, exchanges, custodians, and holders with a common transition milestone.
+
+This allows technical preparations and market evaluation to take place before separation, rather
+than in response to an emerging blockchain conflict.
+
+Although deterministic separation cannot guarantee an orderly economic transition or continued
+adherence to the agreed conditions, it provides an architectural basis for coordination.
+
+C4 therefore preserves agreement on the conditions of separation even when agreement on
+continued monetary, infrastructural, and computational coexistence is no longer achievable.
+
+\section{Engineering Considerations and Limitations}
+
+The illustrative architectures presented in this part establish conceptual starting points
+for technical investigation rather than complete protocol specifications. Their practical
+feasibility, security, and deployment requirements remain to be demonstrated.
+
+\subsection*{Common Engineering Considerations}
+
+Depending on the architecture, further investigation is required in the following areas:
+
+\begin{itemize}
+\item Consensus rule modifications and backward compatibility.
+\item UTXO classification, monetary accounting, and transaction validation.
+\item Activation mechanisms and blockchain reorganization handling.
+\item Mining incentives, transaction fees, and computational security.
+\item Wallet, exchange, custodian, and network infrastructure compatibility.
+\item Blockchain identification and transaction replay protection.
+\end{itemize}
+
+These considerations should be evaluated independently for each architecture, as preserving
+greater structural coexistence may introduce additional engineering complexity and security
+assumptions.
+
+\subsection*{Scope and Limitations}
+
+PQCUD does not propose new post-quantum cryptographic primitives or mechanisms for legitimate
+ownership recovery. It assumes that such mechanisms are investigated independently and that
+contingency architectures address the ownership disagreement remaining after migration and
+recovery efforts.
+
+The framework does not guarantee consensus formation, miner participation, economic
+acceptance, or market stability. Similarly, aggregate monetary conservation does not imply
+conservation of aggregate market value.
+
+The illustrative architectures should therefore not be interpreted as deployment-ready
+proposals or evidence that their corresponding consensus levels are necessarily achievable.
+
+\subsection*{Incremental Proof-of-Concept Development}
+
+As a continuation of this work, the author intends to develop and publicly document
+proof-of-concept implementations incrementally to investigate the fundamental mechanisms,
+identify technical limitations, and evaluate the practical feasibility of the illustrative
+architectures.
+
+These implementations are intended to provide reproducible foundations for further research
+and community evaluation, rather than establish preferred technical solutions.
+
+The development of alternative or superior architectures remains consistent with the
+objectives of PQCUD. The framework's validity as a contingency planning approach is not
+dependent on the adoption of any particular implementation.
+
+\printbibliography[title={References}]
+
+\end{document}
